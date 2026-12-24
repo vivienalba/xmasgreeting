@@ -73,7 +73,7 @@ function note(t,top,slide){
  ctx.strokeStyle='#af9d83';ctx.lineWidth=1;
  for(let m of [6,11])ctx.strokeRect(151+m,y+m,418-2*m,440);
  ctx.fillStyle='#271718';ctx.font='26px "DejaVu Sans Mono",monospace';ctx.textAlign='left';
- let n=Math.floor((t-3.24)*74);
+ let n=Math.floor((t-3.24)*52);
  rows.forEach((s,i)=>{
  ctx.font=(i<6?24:26)+'px "DejaVu Sans Mono",monospace';
  let count=max(0,min(n,s.length)),left=360-ctx.measureText(s).width/2;
@@ -128,7 +128,11 @@ function peony(t,sway){
  }}
 }
 function draw(time){
- const t=time<3.24?time:time<17.65?3.24+(time-3.24)*4.41/14.41:time-10;
+ // Start dissolving 8.5 seconds after the tap. Finish blooming at 13 seconds.
+ const t = time < 3.24 ? time
+   : time < 9.5 ? 3.24 + (time - 3.24) * 4.41 / 6.26
+   : time < 14 ? 7.65 + (time - 9.5) * 7.68 / 4.5
+   : time + 1.33;
  seed=9766;pix.fill(0);depth.fill(-500);
 
  let info;if(t<9.8)info=mail(t);
